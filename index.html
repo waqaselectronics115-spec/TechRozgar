@@ -1,173 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TechRozgar – Technology, Skills & Career Opportunities</title>
-<meta name="description" content="AI and tech how-to guides, plus government and private job information, explained clearly.">
-<meta name="theme-color" content="#101D36">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('trt');if(!t&&matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>InvoicePro — Smart Invoice Generator</title>
 <style>
-:root{--p:#101D36;--b:#2563EB;--c:#06B6D4;--bg:#fff;--bg2:#F5F7FB;--tx:#172033;--mu:#64748B;--bd:#E2E8F0;--sh:0 4px 16px rgba(16,29,54,.08)}
-[data-theme=dark]{--bg:#0B1120;--bg2:#111A2E;--tx:#E5EAF3;--mu:#94A3B8;--bd:#1E2A44;--sh:0 4px 16px rgba(0,0,0,.4);--b:#4F8BFF}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg2);color:var(--tx);font:16px/1.6 Inter,'Noto Naskh Arabic',system-ui,sans-serif}
-a{color:inherit;text-decoration:none}img{max-width:100%}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-#pb{position:fixed;top:0;left:0;right:0;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;z-index:100}
-header{background:var(--p);color:#fff;position:sticky;top:0;z-index:50}
-.hin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px}
-.logo{font-size:1.5rem;font-weight:600;letter-spacing:-.02em;margin-right:auto}.logo b{color:var(--c);font-weight:800}
-.ib{background:none;border:1px solid #2B3B5E;color:#fff;border-radius:10px;width:42px;height:42px;cursor:pointer;font-size:1.1rem}
-.ib:hover{background:#1B2B4D}
-nav{display:flex;gap:4px;order:5;width:100%;overflow-x:auto}
-nav a{padding:8px 12px;border-radius:8px;font-weight:600;font-size:.9rem;white-space:nowrap}
-nav a:hover,nav a.on{background:#1B2B4D;color:var(--c)}
-@media(min-width:900px){nav{order:0;width:auto}.logo{margin-right:0}header .sp{flex:1}}
-.sf{display:none;width:100%;order:6}.sf.open{display:flex}
-.sf input{flex:1;min-height:44px;padding:0 14px;border-radius:10px;border:0;font:inherit}
-main{padding:22px 16px 10px;min-height:60vh}
-.hero{background:var(--p);color:#fff;border-radius:18px;padding:30px 22px;margin-bottom:26px}
-.hero h1{margin:0 0 8px;font-size:1.8rem;line-height:1.2}.hero p{margin:0;color:#C5D0E6;max-width:560px}
-@media(min-width:768px){.hero{padding:44px}.hero h1{font-size:2.4rem}}
-.pill{display:inline-block;background:rgba(37,99,235,.12);color:var(--b);font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px}
-.sh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--bd);margin:0 0 16px}
-.sh h2{margin:0;font-size:1.25rem;border-bottom:3px solid var(--c);padding-bottom:6px;margin-bottom:-2px}
-.grid{display:grid;gap:20px}@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{display:flex;flex-direction:column;gap:8px;background:var(--bg);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);padding:18px;transition:transform .2s}
-.card:hover{transform:translateY(-3px)}.card h3{margin:0;font-size:1.08rem;line-height:1.35}.card h3 a:hover{color:var(--b)}
-.card .pill{align-self:flex-start}.ex{margin:0;color:var(--mu);font-size:.92rem}
-.meta{display:flex;gap:12px;align-items:center;color:var(--mu);font-size:.82rem;margin-top:auto}.rm{color:var(--b);font-weight:600;margin-left:auto}
-.fade{animation:up .45s both}@keyframes up{from{opacity:0;transform:translateY(12px)}}
-.post{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:22px;box-shadow:var(--sh);max-width:820px;margin:0 auto}
-@media(min-width:768px){.post{padding:36px}}
-.bc{font-size:.82rem;color:var(--mu);margin-bottom:10px}.bc a{color:var(--b)}
-.post h1{font-size:1.9rem;line-height:1.25;margin:8px 0 10px}@media(min-width:768px){.post h1{font-size:2.3rem}}
-.body{font-size:1.06rem;line-height:1.85;margin-top:16px;overflow-wrap:anywhere}
-.body h2{font-size:1.5rem;margin:1.7em 0 .5em;line-height:1.3}.body h3{font-size:1.2rem}.body a{color:var(--b);text-decoration:underline}
-.body table{display:block;overflow-x:auto;border-collapse:collapse;width:100%}
-.body th,.body td{border:1px solid var(--bd);padding:9px 12px;text-align:left}.body th{background:var(--bg2);width:34%}
-.toc,.note{background:var(--bg2);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.95rem}
-.toc ol{margin:6px 0 0;padding-left:20px}.toc a{color:var(--b)}
-.share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:22px}
-.share a,.btn{display:inline-block;padding:9px 16px;border:1px solid var(--bd);border-radius:10px;font-weight:600;font-size:.88rem;background:none;color:inherit;cursor:pointer}
-.share a:hover,.btn:hover{background:var(--b);color:#fff;border-color:var(--b)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.chips a{padding:6px 14px;border:1px solid var(--bd);border-radius:99px;font-size:.88rem;background:var(--bg)}.chips a.on{background:var(--b);color:#fff;border-color:var(--b)}
-.empty{background:var(--bg);border:1px dashed var(--bd);border-radius:12px;padding:28px;text-align:center;color:var(--mu)}
-.ad{margin:16px auto;max-width:100%;text-align:center}.ad:empty{display:none}
-section.sec{margin-bottom:30px}
-footer{background:var(--p);color:#C5D0E6;margin-top:40px;padding:34px 0 18px;font-size:.92rem}
-.fg{display:grid;gap:24px}@media(min-width:768px){.fg{grid-template-columns:1.4fr 1fr 1fr 1fr}}
-footer h4{color:#fff;margin:0 0 8px}footer a{display:block;padding:3px 0}footer a:hover{color:var(--c)}footer .logo{color:#fff}
-.cp{border-top:1px solid #22345A;padding-top:14px;margin:22px 0 0;font-size:.82rem}
-#top{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--b);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
-#top.show{opacity:1;pointer-events:auto}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#0b1020;--panel:#111a2e;--panel2:#16213a;--line:#263451;--text:#eef3ff;--muted:#91a0bb;--accent:#8b7cff;--accent2:#55c2ff;--green:#39d6a3;--danger:#ff7185;--paper:#fff;--ink:#172033}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 0%,#20214a 0,transparent 32%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;padding:24px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.brandmark{height:43px;width:43px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:22px;box-shadow:0 8px 25px #6f6bff55}.brand h1{font:700 22px 'Space Grotesk';margin:0}.brand p{color:var(--muted);font-size:12px;margin:3px 0 0}.top-actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 15px;border-radius:11px;font-weight:600;font-size:13px;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:var(--accent)}.btn.primary{background:linear-gradient(110deg,var(--accent),#6c9cff);border:0;color:#fff;box-shadow:0 7px 22px #766cff40}.btn.green{background:#153d38;border-color:#24685b;color:#8af0d0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}.stat{background:#111a2edb;border:1px solid var(--line);border-radius:15px;padding:16px 18px;animation:rise .5s both}.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font:700 24px 'Space Grotesk';margin-top:8px}.stat span{font-size:11px;color:var(--green)}.workspace{display:grid;grid-template-columns:minmax(360px,.95fr) minmax(420px,1.05fr);gap:20px;align-items:start}.panel{background:#111a2eee;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 15px 50px #0002}.panel-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panel-head h2{font:600 16px 'Space Grotesk';margin:0}.panel-head span{color:var(--muted);font-size:11px}.form-body{padding:19px;max-height:calc(100vh - 250px);overflow:auto}.section-title{font:600 12px 'Space Grotesk';color:#b9b5ff;text-transform:uppercase;letter-spacing:1.3px;margin:5px 0 13px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#0c1426;border:1px solid #2b3958;color:var(--text);border-radius:9px;padding:10px 11px;outline:none;font-size:13px;min-width:0}.field textarea{resize:vertical;min-height:65px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff1a}.divider{height:1px;background:var(--line);margin:17px 0}.items-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.items-head .section-title{margin:0}.item-row{display:grid;grid-template-columns:minmax(110px,1fr) 65px 95px 75px 30px;gap:7px;align-items:center;margin-bottom:8px}.item-row input{width:100%;min-width:0;background:#0c1426;border:1px solid #2b3958;color:var(--text);border-radius:8px;padding:9px 7px;font-size:12px}.item-row .remove{border:0;background:#39202c;color:#ff9bab;border-radius:8px;height:34px}.item-labels{display:grid;grid-template-columns:minmax(110px,1fr) 65px 95px 75px 30px;gap:7px;color:var(--muted);font-size:10px;margin-bottom:6px}.preview-wrap{padding:20px;background:linear-gradient(145deg,#1a2540,#111a2e);min-height:700px}.preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.preview-toolbar strong{font:600 14px 'Space Grotesk'}.preview-toolbar select{background:#0c1426;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}.invoice{background:var(--paper);color:var(--ink);width:100%;max-width:720px;min-height:800px;margin:auto;padding:42px 42px 35px;box-shadow:0 18px 55px #0005;border-radius:4px;position:relative;overflow:hidden}.invoice:before{content:"";position:absolute;top:0;left:0;width:100%;height:7px;background:linear-gradient(90deg,#766cff,#52bdf5)}.invoice.template-slate:before{background:#172033}.invoice.template-emerald:before{background:#16a783}.inv-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.business{display:flex;gap:12px;align-items:center}.logo-box{width:48px;height:48px;border-radius:12px;background:#eef0ff;color:#6155cf;display:grid;place-items:center;font-size:22px;font-weight:700;overflow:hidden}.logo-box img{width:100%;height:100%;object-fit:cover}.business h3{font:700 19px 'Space Grotesk';margin:0 0 5px}.business p,.from-details,.billto p{font-size:10px;color:#697386;line-height:1.65;margin:0;white-space:pre-line}.inv-title{text-align:right}.inv-title h2{font:700 33px 'Space Grotesk';letter-spacing:1px;margin:0 0 7px;color:#29334a}.inv-title p{font-size:10px;color:#7b8494;margin:3px 0}.inv-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:38px 0 25px;padding:18px 0;border-top:1px solid #e8ebf1;border-bottom:1px solid #e8ebf1}.billto small,.meta-block small{display:block;color:#8a93a3;font-size:9px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}.billto h4{font:700 13px 'Space Grotesk';margin:0 0 5px}.meta-block{text-align:right}.meta-block p{font-size:10px;margin:5px 0;color:#596579}.meta-block b{color:#202b40}.inv-table{width:100%;border-collapse:collapse;margin:20px 0 15px}.inv-table th{background:#f1f3f8;color:#657086;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.7px;padding:12px 9px}.inv-table th:nth-child(n+2),.inv-table td:nth-child(n+2){text-align:right}.inv-table td{padding:13px 9px;border-bottom:1px solid #edf0f4;font-size:10px}.inv-table td:first-child{font-weight:600;color:#29334a}.totals{width:245px;margin-left:auto}.total-line{display:flex;justify-content:space-between;padding:6px 0;font-size:10px;color:#667085}.total-line.grand{border-top:1px solid #dfe4ed;margin-top:7px;padding-top:12px;font-weight:700;font-size:15px;color:#202b40}.notes{margin-top:37px;padding-top:17px;border-top:1px solid #e8ebf1}.notes h4{font:700 11px 'Space Grotesk';margin:0 0 7px}.notes p{font-size:10px;color:#687386;line-height:1.7;white-space:pre-line}.inv-footer{display:flex;justify-content:space-between;gap:15px;margin-top:35px;padding-top:13px;border-top:1px solid #edf0f4;color:#9aa2af;font-size:9px}.status-pill{display:inline-block;border-radius:20px;padding:5px 10px;font-size:9px;font-weight:700;background:#e5f8f0;color:#13865e;text-transform:uppercase}.status-pill.unpaid{background:#fff2df;color:#b46a12}.status-pill.overdue{background:#ffe8ec;color:#c43d56}.history{margin-top:20px}.history-list{padding:5px 18px 15px}.history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.history-item:last-child{border:0}.history-item small{display:block;color:var(--muted);margin-top:4px}.history-actions{display:flex;gap:6px}.mini-btn{border:1px solid var(--line);background:#0c1426;color:var(--text);padding:6px 8px;border-radius:7px;font-size:10px}.empty{color:var(--muted);font-size:12px;padding:20px 0;text-align:center}.toast{position:fixed;bottom:22px;right:22px;background:#183b35;border:1px solid #286b5d;color:#a3f4d9;padding:12px 17px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:translateY(0)}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){.workspace{grid-template-columns:1fr}.form-body{max-height:none}.preview-wrap{min-height:0}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.app{padding:13px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.top-actions .btn{flex:1}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.grid2{grid-template-columns:1fr 1fr}.form-body{padding:14px}.preview-wrap{padding:10px}.invoice{padding:28px 18px;min-height:650px}.inv-title h2{font-size:24px}.business h3{font-size:15px}.logo-box{width:38px;height:38px}.item-row,.item-labels{grid-template-columns:minmax(90px,1fr) 42px 70px 55px 27px;gap:4px}.item-row input{font-size:10px;padding:8px 4px}.item-labels{font-size:8px}.inv-table th,.inv-table td{padding:9px 5px;font-size:9px}.inv-meta{margin:25px 0 18px}.totals{width:210px}}
+@media print{body{background:#fff!important}.app{padding:0;max-width:none}.topbar,.stats,.workspace>.panel,.preview-toolbar,.history,.toast{display:none!important}.workspace{display:block}.preview-wrap{padding:0;background:#fff}.invoice{max-width:none;width:100%;min-height:0;box-shadow:none;border-radius:0;padding:35px 38px}.invoice:before{position:absolute}@page{size:A4;margin:10mm}}
 </style>
 </head>
 <body>
-<div id="pb"></div>
-<header><div class="wrap hin">
-<a class="logo" href="#/">Tech<b>Rozgar</b></a><span class="sp"></span>
-<nav id="nav" aria-label="Main"></nav>
-<button class="ib" id="sb" aria-label="Search">&#128269;</button>
-<button class="ib" id="dm" aria-label="Toggle dark mode">&#9680;</button>
-<form class="sf" id="sf" role="search"><input id="q" type="search" placeholder="Search articles and jobs" aria-label="Search"></form>
-</div></header>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brandmark">✦</div><div><h1>InvoicePro</h1><p>Smart invoicing, made simple</p></div></div>
+  <div class="top-actions">
+    <button class="btn" id="newBtn">＋ New invoice</button>
+    <button class="btn" id="saveBtn">Save invoice</button>
+    <button class="btn primary" id="pdfBtn">↓ Download PDF</button>
+  </div>
+</header>
 
-<main class="wrap">
-<!-- AD SLOT (header): paste your ad code inside this div after approval -->
-<div class="ad" id="ad-top"></div>
-<div id="app"></div>
-<!-- AD SLOT (below content) -->
-<div class="ad" id="ad-bottom"></div>
-</main>
+<section class="stats">
+  <div class="stat"><small>Total invoices</small><strong id="statCount">0</strong><span>Saved on this device</span></div>
+  <div class="stat"><small>Total invoiced</small><strong id="statTotal">PKR 0</strong><span>All saved invoices</span></div>
+  <div class="stat"><small>Paid</small><strong id="statPaid">PKR 0</strong><span>Marked as paid</span></div>
+  <div class="stat"><small>Outstanding</small><strong id="statDue">PKR 0</strong><span>Awaiting payment</span></div>
+</section>
 
-<footer><div class="wrap">
-<div class="fg">
-<div><a class="logo" href="#/">Tech<b>Rozgar</b></a><p>Technology, skills and career opportunities: AI how-to guides plus government and private job information.</p></div>
-<div><h4>Topics</h4><a href="#/c/AI & Tech How-To">AI & Tech How-To</a><a href="#/c/Government Jobs">Government Jobs</a><a href="#/c/Private Jobs">Private Jobs</a></div>
-<div><h4>Company</h4><a href="#/p/about">About Us</a><a href="#/p/contact">Contact Us</a></div>
-<div><h4>Legal</h4><a href="#/p/privacy">Privacy Policy</a><a href="#/p/disclaimer">Disclaimer</a><a href="#/p/terms">Terms & Conditions</a></div>
+<div class="workspace">
+  <section class="panel">
+    <div class="panel-head"><h2>✎ Invoice details</h2><span>Fill in your information</span></div>
+    <div class="form-body">
+      <div class="section-title">Your business</div>
+      <div class="field"><label>Business / Company name</label><input id="businessName" value="Your Business Name" placeholder="Business name"></div>
+      <div class="grid2">
+        <div class="field"><label>Email</label><input id="businessEmail" type="email" placeholder="hello@company.com"></div>
+        <div class="field"><label>Phone</label><input id="businessPhone" placeholder="+92 300 0000000"></div>
+      </div>
+      <div class="field"><label>Business address</label><textarea id="businessAddress" placeholder="Street, city, country"></textarea></div>
+      <div class="field"><label>Logo image URL (optional)</label><input id="logoUrl" placeholder="https://example.com/logo.png"></div>
+
+      <div class="divider"></div><div class="section-title">Client details</div>
+      <div class="field"><label>Client / Customer name</label><input id="clientName" placeholder="Customer name"></div>
+      <div class="grid2">
+        <div class="field"><label>Client email</label><input id="clientEmail" type="email" placeholder="client@email.com"></div>
+        <div class="field"><label>Client phone</label><input id="clientPhone" placeholder="Phone number"></div>
+      </div>
+      <div class="field"><label>Client address</label><textarea id="clientAddress" placeholder="Customer address"></textarea></div>
+
+      <div class="divider"></div><div class="section-title">Invoice information</div>
+      <div class="grid2">
+        <div class="field"><label>Invoice number</label><input id="invoiceNo"></div>
+        <div class="field"><label>Currency</label><select id="currency"><option value="PKR">PKR — Pakistani Rupee</option><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — British Pound</option><option value="AED">AED — UAE Dirham</option><option value="SAR">SAR — Saudi Riyal</option><option value="INR">INR — Indian Rupee</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option></select></div>
+        <div class="field"><label>Invoice date</label><input id="invoiceDate" type="date"></div>
+        <div class="field"><label>Due date</label><input id="dueDate" type="date"></div>
+        <div class="field"><label>Payment status</label><select id="status"><option value="Unpaid">Unpaid</option><option value="Paid">Paid</option><option value="Overdue">Overdue</option></select></div>
+        <div class="field"><label>Tax (%)</label><input id="tax" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label>Discount (%)</label><input id="discount" type="number" min="0" max="100" step="0.01" value="0"></div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="items-head"><div class="section-title">Items & services</div><button class="btn" id="addItemBtn">＋ Add item</button></div>
+      <div class="item-labels"><span>Description</span><span>Qty</span><span>Price</span><span>Amount</span><span></span></div>
+      <div id="items"></div>
+
+      <div class="divider"></div><div class="section-title">Additional information</div>
+      <div class="field"><label>Notes</label><textarea id="notes" placeholder="Thank you for your business!"></textarea></div>
+      <div class="field"><label>Payment instructions</label><textarea id="paymentInfo" placeholder="Bank name, account title, IBAN or payment method"></textarea></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel">
+      <div class="panel-head"><h2>▤ Live invoice preview</h2><span>Updates automatically</span></div>
+      <div class="preview-wrap">
+        <div class="preview-toolbar"><strong>Preview</strong><select id="template"><option value="classic">Classic template</option><option value="slate">Minimal slate</option><option value="emerald">Emerald accent</option></select></div>
+        <article class="invoice" id="invoice">
+          <div class="inv-top">
+            <div class="business"><div class="logo-box" id="pLogo">✦</div><div><h3 id="pBusiness">Your Business Name</h3><p id="pBusinessDetails"></p></div></div>
+            <div class="inv-title"><h2>INVOICE</h2><p id="pInvoiceNo"># INV-001</p><span class="status-pill unpaid" id="pStatus">UNPAID</span></div>
+          </div>
+          <div class="inv-meta">
+            <div class="billto"><small>Bill to</small><h4 id="pClient">Customer name</h4><p id="pClientDetails">Client details will appear here</p></div>
+            <div class="meta-block"><small>Invoice details</small><p>Invoice date: <b id="pDate">—</b></p><p>Due date: <b id="pDue">—</b></p></div>
+          </div>
+          <table class="inv-table"><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody id="pItems"></tbody></table>
+          <div class="totals">
+            <div class="total-line"><span>Subtotal</span><b id="pSubtotal">PKR 0</b></div>
+            <div class="total-line"><span id="pDiscountLabel">Discount (0%)</span><b id="pDiscount">− PKR 0</b></div>
+            <div class="total-line"><span id="pTaxLabel">Tax (0%)</span><b id="pTax">PKR 0</b></div>
+            <div class="total-line grand"><span>Total</span><b id="pTotal">PKR 0</b></div>
+          </div>
+          <div class="notes"><h4>Notes</h4><p id="pNotes">Thank you for your business!</p><h4 style="margin-top:17px">Payment information</h4><p id="pPayment">—</p></div>
+          <div class="inv-footer"><span>Generated with InvoicePro</span><span id="pFooterNo">INV-001</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="panel history">
+      <div class="panel-head"><h2>◷ Recent invoices</h2><span>Stored in this browser</span></div>
+      <div class="history-list" id="historyList"><div class="empty">No saved invoices yet.</div></div>
+    </div>
+  </section>
 </div>
-<p class="cp">&copy; <span id="yr"></span> TechRozgar. All rights reserved.</p>
-</div></footer>
-<button id="top" aria-label="Back to top">&uarr;</button>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-/* ===== EDIT HERE: your categories, pages and articles ===== */
-const CATS=['AI & Tech How-To','Government Jobs','Private Jobs'];
-const SITE='TechRozgar';
-const CONTACT_EMAIL='your-email@example.com'; // change this
-
-const PAGES={
-about:['About Us',`<p>TechRozgar publishes practical guides on AI tools and technology, along with clearly explained information about government and private job opportunities.</p><p>Our goal is simple: clear, accurate information that saves you time.</p>`],
-contact:['Contact Us',`<p>For questions, corrections or business enquiries, email us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`],
-disclaimer:['Disclaimer',`<p>The information on this website is for general guidance only. Job details such as dates, eligibility and application steps can change. Always confirm them on the official advertisement or website before you apply.</p><p>TechRozgar is not a recruiter and is not affiliated with any employer or government department unless stated. We never ask for payment to apply for a job.</p>`],
-privacy:['Privacy Policy',`<p>This is a starter draft. Review it and adapt it to how you run your site before publishing.</p><h2>Information we collect</h2><p>We do not ask visitors to create accounts. Your theme preference is stored only in your browser.</p><h2>Cookies and advertising</h2><p>If advertising services such as Google AdSense are enabled, they may use cookies to show ads based on prior visits. You can manage ad personalisation in Google's ad settings.</p><h2>Contact</h2><p>Questions about this policy: ${CONTACT_EMAIL}.</p>`],
-terms:['Terms & Conditions',`<p>This is a starter draft. Review it before publishing.</p><p>By using this site you agree that content is provided as general information without warranty, and that you will verify important details with official sources. Content may not be copied or republished without permission.</p>`]};
-
-const POSTS=[
-{id:'write-better-ai-prompts',cat:'AI & Tech How-To',date:'2026-12-03',title:'How to Write Better Prompts for AI Tools',ex:'A simple four-part method for getting clearer, more useful answers from any AI chatbot.',
-body:`<p>Most weak AI answers come from vague questions. A clear prompt takes a minute longer to write and saves much more time in rewrites.</p><h2>Step 1: Say what you want done</h2><p>Start with the task in one sentence, for example: "Write a one-page resume summary for a fresh graduate in accounting."</p><h2>Step 2: Give context</h2><p>Tell the tool who the answer is for, what you already have, and any limits such as length or language.</p><h2>Step 3: Ask for a format</h2><p>Request a list, a table, or short paragraphs. If you want Urdu or English, say so.</p><h2>Step 4: Improve the answer</h2><p>Reply with changes such as "make it shorter" or "add a real example". Check facts, names and numbers yourself before using them.</p><div class="note"><b>Tip:</b> Never paste passwords, ID numbers or private documents into an AI tool.</div>`},
-{id:'spot-fake-job-offers',cat:'Private Jobs',date:'2026-12-02',title:'How to Spot a Fake Job Offer Before You Apply',ex:'Warning signs of job scams and the checks to make before sharing documents or money.',
-body:`<p>Job scams target people who are searching hard for work. A few quick checks can protect you.</p><h2>Common warning signs</h2><ul><li>You are asked to pay a fee for the job, training or a "security deposit".</li><li>The offer arrives before any interview.</li><li>The contact uses a free email address instead of a company domain.</li><li>The message pressures you to reply urgently.</li></ul><h2>What to check</h2><ol><li>Find the company's official website yourself and look for the same vacancy there.</li><li>Search the company name with the word "scam".</li><li>Share ID copies only after you have verified the employer.</li></ol><div class="note"><b>Remember:</b> Real employers do not charge you to hire you.</div>`},
-{id:'government-job-application-checklist',cat:'Government Jobs',date:'2026-12-01',title:'Government Job Application Checklist: What to Prepare',ex:'A practical checklist of documents and steps to complete before you apply online.',
-body:`<p>Application rules differ by department, so always read the official advertisement first. This checklist covers what applicants commonly need to get ready.</p><h2>Before you apply</h2><ul><li>Read the full advertisement, including age limit, qualification and last date.</li><li>Check whether the advertisement gives an official apply link or an address.</li><li>Confirm the exact post name and any required experience.</li></ul><h2>Documents to keep ready</h2><ul><li>Identity card copy</li><li>Educational certificates and transcripts</li><li>Recent photograph</li><li>Domicile or other certificates only if the advertisement requires them</li></ul><h2>After you apply</h2><p>Save the submission confirmation, note the roll number or tracking details, and keep checking the official website for updates.</p><div class="note"><b>Verify:</b> Details here are general. The official advertisement always has the final say.</div>`},
-{id:'sample-job-post-layout',cat:'Government Jobs',date:'2026-11-30',title:'Sample Job Post Layout (Replace With a Real Vacancy)',ex:'A template showing how to present a job vacancy clearly. Not a real job.',
-body:`<div class="note"><b>Template only.</b> This is not a real vacancy. Copy this layout and fill it only with details from the official advertisement.</div><table><tr><th>Job Title</th><td>To be confirmed from the advertisement</td></tr><tr><th>Organization</th><td>To be confirmed</td></tr><tr><th>Location</th><td>To be confirmed</td></tr><tr><th>Qualification</th><td>To be confirmed</td></tr><tr><th>Age Limit</th><td>To be confirmed</td></tr><tr><th>Last Date</th><td>To be confirmed</td></tr><tr><th>How to Apply</th><td>As stated in the official advertisement</td></tr><tr><th>Official Link</th><td>Add the official link here</td></tr></table>`}
-];
-/* ===== END EDIT AREA ===== */
-
-const $=(s,r=document)=>r.querySelector(s),app=$('#app');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-const sorted=[...POSTS].sort((a,b)=>b.date.localeCompare(a.date));
-const card=p=>`<article class="card fade"><a class="pill" href="#/c/${encodeURIComponent(p.cat)}">${esc(p.cat)}</a><h3><a href="#/a/${p.id}">${esc(p.title)}</a></h3><p class="ex">${esc(p.ex)}</p><div class="meta"><span>${fmt(p.date)}</span><a class="rm" href="#/a/${p.id}">Read more &rarr;</a></div></article>`;
-const chips=cur=>`<div class="chips"><a href="#/"${!cur?' class="on"':''}>All</a>${CATS.map(c=>`<a href="#/c/${encodeURIComponent(c)}"${c===cur?' class="on"':''}>${esc(c)}</a>`).join('')}</div>`;
-const list=ps=>ps.length?`<div class="grid">${ps.map(card).join('')}</div>`:`<p class="empty">No articles found here yet.</p>`;
-function meta(t,desc,canon){document.title=t===SITE?`${SITE} – Technology, Skills & Career Opportunities`:`${t} | ${SITE}`;$('meta[name=description]').content=desc}
-
-function render(){
- const h=decodeURIComponent(location.hash.slice(1)||'/'),[,r,...rest]=h.split('/'),arg=rest.join('/');
- document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.c===(r==='c'?arg:r==='a'?(POSTS.find(p=>p.id===arg)||{}).cat:'')));
- let html='';
- if(r==='a'){const p=POSTS.find(x=>x.id===arg);
-  if(!p)html=`<p class="empty">Article not found. <a class="btn" href="#/">Back to home</a></p>`,meta('Not found','');
-  else{meta(p.title,p.ex);
-   const rel=sorted.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3);
-   html=`<article class="post"><nav class="bc"><a href="#/">Home</a> &rsaquo; <a href="#/c/${encodeURIComponent(p.cat)}">${esc(p.cat)}</a> &rsaquo; ${esc(p.title)}</nav><span class="pill">${esc(p.cat)}</span><h1>${esc(p.title)}</h1><div class="meta"><span>${SITE} Team</span><span>${fmt(p.date)}</span><span id="rt"></span></div><div class="body" id="body">${p.body}</div><p class="note"><b>Disclaimer:</b> Information may change. Always confirm dates, eligibility and links on the official source before you act.</p><div class="share"><b>Share:</b><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}">Facebook</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${encodeURIComponent(location.href)}">X</a><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.title+' '+location.href)}">WhatsApp</a></div></article>${rel.length?`<section class="sec" style="margin-top:30px"><div class="sh"><h2>Related articles</h2></div>${list(rel)}</section>`:''}`;
-   app.innerHTML=html;
-   const b=$('#body'),w=(b.textContent.match(/\S+/g)||[]).length;$('#rt').textContent=Math.max(1,Math.round(w/200))+' min read';
-   const hs=[...b.querySelectorAll('h2')];
-   if(hs.length>2){hs.forEach((x,i)=>x.id='s'+i);b.insertAdjacentHTML('afterbegin',`<nav class="toc"><b>In this article</b><ol>${hs.map(x=>`<li><a href="#" data-s="${x.id}">${esc(x.textContent)}</a></li>`).join('')}</ol></nav>`);
-    b.querySelectorAll('[data-s]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.s).scrollIntoView({behavior:'smooth'})})}
-   const ld=document.createElement('script');ld.type='application/ld+json';ld.id='ld';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,datePublished:p.date,description:p.ex,author:{'@type':'Organization',name:SITE},publisher:{'@type':'Organization',name:SITE}});
-   document.getElementById('ld')?.remove();document.head.appendChild(ld);scrollTo(0,0);return}
- }else{
-  document.getElementById('ld')?.remove();
-  if(r==='c'){meta(arg,`${arg} articles on ${SITE}.`);html=`<div class="sh"><h2>${esc(arg)}</h2></div>${chips(arg)}${list(sorted.filter(p=>p.cat===arg))}`}
-  else if(r==='s'){const t=arg.toLowerCase(),ps=sorted.filter(p=>(p.title+' '+p.ex+' '+p.cat+' '+p.body.replace(/<[^>]*>/g,' ')).toLowerCase().includes(t));meta('Search',`Search results for ${arg}`);html=`<div class="sh"><h2>Search results for “${esc(arg)}”</h2></div>${ps.length?list(ps):'<p class="empty">No results. Try different keywords or browse a topic from the menu.</p>'}`}
-  else if(r==='p'&&PAGES[arg]){meta(PAGES[arg][0],PAGES[arg][0]);html=`<article class="post"><h1>${PAGES[arg][0]}</h1><div class="body">${PAGES[arg][1]}</div></article>`}
-  else{meta(SITE,'AI and tech how-to guides, plus government and private job information, explained clearly.');
-   html=`<section class="hero"><h1>Technology, Skills &amp; Career Opportunities</h1><p>Practical AI and tech guides, and clearly explained government and private job information.</p></section>${chips('')}<div class="sh"><h2>Latest articles</h2></div>${list(sorted)}`}
- }
- app.innerHTML=html;scrollTo(0,0);
+const $ = id => document.getElementById(id);
+const fields = ['businessName','businessEmail','businessPhone','businessAddress','logoUrl','clientName','clientEmail','clientPhone','clientAddress','invoiceNo','currency','invoiceDate','dueDate','status','tax','discount','notes','paymentInfo'];
+let items = [];
+let editingId = null;
+const today = new Date().toISOString().slice(0,10);
+function makeId(){return 'INV-'+Date.now().toString().slice(-7)}
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){let c=$('currency').value;try{return new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:2}).format(Number(n)||0)}catch{return c+' '+(Number(n)||0).toFixed(2)}}
+function num(v){return Math.max(0,Number(v)||0)}
+function totals(){
+ const subtotal=items.reduce((s,x)=>s+num(x.qty)*num(x.price),0);
+ const discount=subtotal*Math.min(100,num($('discount').value))/100;
+ const taxable=subtotal-discount;
+ const tax=taxable*num($('tax').value)/100;
+ return {subtotal,discount,tax,total:taxable+tax};
 }
-
-$('#nav').innerHTML=CATS.map(c=>`<a data-c="${esc(c)}" href="#/c/${encodeURIComponent(c)}">${esc(c)}</a>`).join('');
-$('#yr').textContent=new Date().getFullYear();
-$('#dm').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('trt',t)}catch(e){}};
-$('#sb').onclick=()=>{$('#sf').classList.toggle('open');$('#q').focus()};
-$('#sf').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(v)location.hash='#/s/'+encodeURIComponent(v)};
-const pb=$('#pb'),bt=$('#top');
-addEventListener('scroll',()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;pb.style.transform=`scaleX(${m>0?h.scrollTop/m:0})`;bt.classList.toggle('show',h.scrollTop>600)},{passive:true});
-bt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-addEventListener('hashchange',render);render();
+function renderItems(){
+ $('items').innerHTML=items.map((x,i)=>`<div class="item-row">
+ <input aria-label="Description" data-i="${i}" data-k="description" value="${escapeHTML(x.description)}" placeholder="Item / service">
+ <input aria-label="Quantity" data-i="${i}" data-k="qty" type="number" min="0" step="1" value="${x.qty}">
+ <input aria-label="Unit price" data-i="${i}" data-k="price" type="number" min="0" step="0.01" value="${x.price}">
+ <input aria-label="Amount" value="${(num(x.qty)*num(x.price)).toFixed(2)}" readonly>
+ <button class="remove" data-remove="${i}" aria-label="Remove item">×</button></div>`).join('');
+ $('items').querySelectorAll('input[data-i]').forEach(el=>el.addEventListener('input',e=>{
+   const i=Number(e.target.dataset.i),k=e.target.dataset.k;
+   items[i][k]=k==='description'?e.target.value:num(e.target.value);
+   const row=e.target.closest('.item-row');row.querySelectorAll('input')[3].value=(num(items[i].qty)*num(items[i].price)).toFixed(2);
+   updatePreview();
+ }));
+ $('items').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{items.splice(Number(b.dataset.remove),1);renderItems();updatePreview()}));
+ updatePreview();
+}
+function addItem(description='',qty=1,price=0){items.push({description,qty,price});renderItems()}
+function updatePreview(){
+ const t=totals(),cur=$('currency').value;
+ $('pBusiness').textContent=$('businessName').value||'Your Business Name';
+ $('pBusinessDetails').textContent=[$('businessAddress').value,$('businessEmail').value,$('businessPhone').value].filter(Boolean).join('\n');
+ const logo=$('logoUrl').value.trim();
+ $('pLogo').innerHTML=logo?`<img src="${escapeHTML(logo)}" alt="Business logo" onerror="this.parentElement.textContent='✦'">`:'✦';
+ $('pClient').textContent=$('clientName').value||'Customer name';
+ $('pClientDetails').textContent=[$('clientAddress').value,$('clientEmail').value,$('clientPhone').value].filter(Boolean).join('\n')||'Client details will appear here';
+ $('pInvoiceNo').textContent='# '+($('invoiceNo').value||'INV-001');
+ $('pFooterNo').textContent=$('invoiceNo').value||'INV-001';
+ $('pDate').textContent=$('invoiceDate').value||'—';$('pDue').textContent=$('dueDate').value||'—';
+ const status=$('status').value;$('pStatus').textContent=status.toUpperCase();$('pStatus').className='status-pill '+status.toLowerCase();
+ $('pItems').innerHTML=items.length?items.map(x=>`<tr><td>${escapeHTML(x.description||'Item / service')}</td><td>${num(x.qty)}</td><td>${money(x.price)}</td><td>${money(num(x.qty)*num(x.price))}</td></tr>`).join(''):'<tr><td colspan="4" style="text-align:center;color:#8992a2;padding:25px">Add items to your invoice</td></tr>';
+ $('pSubtotal').textContent=money(t.subtotal);$('pDiscount').textContent='− '+money(t.discount);$('pTax').textContent=money(t.tax);$('pTotal').textContent=money(t.total);
+ $('pDiscountLabel').textContent=`Discount (${num($('discount').value)}%)`;$('pTaxLabel').textContent=`Tax (${num($('tax').value)}%)`;
+ $('pNotes').textContent=$('notes').value||'Thank you for your business!';$('pPayment').textContent=$('paymentInfo').value||'—';
+ $('invoice').className='invoice template-'+$('template').value;
+}
+function getData(){let d={};fields.forEach(k=>d[k]=$(k).value);d.items=items;d.id=editingId||makeId();d.updatedAt=new Date().toISOString();d.total=totals().total;return d}
+function setData(d){fields.forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]});items=Array.isArray(d.items)?d.items.map(x=>({...x})):[];editingId=d.id||null;renderItems();updatePreview()}
+function getSaved(){try{return JSON.parse(localStorage.getItem('invoicepro_saved')||'[]')}catch{return []}}
+function persist(arr){localStorage.setItem('invoicepro_saved',JSON.stringify(arr))}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function saveInvoice(){
+ if(!$('clientName').value.trim()){toast('Please enter a client name first.');$('clientName').focus();return}
+ const d=getData(),arr=getSaved(),idx=arr.findIndex(x=>x.id===d.id);
+ if(idx>=0)arr[idx]=d;else arr.unshift(d);
+ persist(arr);editingId=d.id;renderHistory();updateStats();toast('Invoice saved on this device.');
+}
+function renderHistory(){
+ const arr=getSaved();
+ $('historyList').innerHTML=arr.length?arr.slice(0,12).map(d=>`<div class="history-item"><div><b>${escapeHTML(d.invoiceNo||d.id)}</b><small>${escapeHTML(d.clientName||'No client')} · ${escapeHTML(d.status||'Unpaid')}</small></div><div class="history-actions"><button class="mini-btn" data-load="${escapeHTML(d.id)}">Open</button><button class="mini-btn" data-del="${escapeHTML(d.id)}">Delete</button></div></div>`).join(''):'<div class="empty">No saved invoices yet.</div>';
+ $('historyList').querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{let d=getSaved().find(x=>x.id===b.dataset.load);if(d){setData(d);window.scrollTo({top:0,behavior:'smooth'});toast('Invoice loaded.')}});
+ $('historyList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{persist(getSaved().filter(x=>x.id!==b.dataset.del));renderHistory();updateStats();toast('Invoice deleted.')});
+}
+function updateStats(){
+ const arr=getSaved(),total=arr.reduce((s,x)=>s+(Number(x.total)||0),0),paid=arr.filter(x=>x.status==='Paid').reduce((s,x)=>s+(Number(x.total)||0),0);
+ const cur=arr[0]?.currency||$('currency').value;
+ const fmt=n=>{try{return new Intl.NumberFormat('en-US',{style:'currency',currency:cur,maximumFractionDigits:0}).format(n)}catch{return cur+' '+Math.round(n)}};
+ $('statCount').textContent=arr.length;$('statTotal').textContent=fmt(total);$('statPaid').textContent=fmt(paid);$('statDue').textContent=fmt(total-paid);
+}
+function newInvoice(){
+ fields.forEach(k=>{if(['businessName','currency','tax','discount'].includes(k))return;$(k).value=''});
+ $('businessName').value='Your Business Name';$('currency').value='PKR';$('tax').value=0;$('discount').value=0;
+ $('invoiceNo').value=makeId();$('invoiceDate').value=today;
+ let due=new Date();due.setDate(due.getDate()+14);$('dueDate').value=due.toISOString().slice(0,10);
+ $('status').value='Unpaid';$('notes').value='Thank you for your business!';
+ items=[];editingId=null;addItem();updatePreview();toast('New invoice started.');
+}
+fields.forEach(k=>$(k).addEventListener('input',updatePreview));
+$('template').addEventListener('change',updatePreview);
+$('addItemBtn').addEventListener('click',()=>addItem());
+$('saveBtn').addEventListener('click',saveInvoice);
+$('pdfBtn').addEventListener('click',()=>{updatePreview();window.print()});
+$('newBtn').addEventListener('click',newInvoice);
+newInvoice();renderHistory();updateStats();
 </script>
 </body>
 </html>
